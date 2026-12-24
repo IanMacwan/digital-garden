@@ -1,0 +1,6 @@
+/* Fonts. Cascadia Code is loaded from Google Fonts in index.html; the rest are fallbacks.
+   Block-drawing art (the home logo) uses the system mono for consistent glyphs. */
+:root {
+  --font: "Cascadia Code", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --font-blocks: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}

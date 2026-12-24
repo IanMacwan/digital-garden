@@ -1,0 +1,16 @@
+/* A faint old-monitor look: soft glow, thin scanlines and darker corners.
+   To remove it, delete this file and its import in main.css. */
+:root:not([data-crt="off"]) .term {
+  text-shadow: 0 0 0.35rem color-mix(in srgb, var(--fg) 16%, transparent);
+}
+
+:root:not([data-crt="off"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--fg) 3%, transparent) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.14) 100%);
+}

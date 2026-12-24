@@ -1,0 +1,72 @@
+/* Cursor, typed prompts, line reveal and the boot screen. */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--yellow);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--yellow);
+}
+
+.flick {
+  animation: flick 0.3s linear;
+}
+
+@keyframes flick {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: 1.5rem;
+  padding-top: calc(1.5rem + env(safe-area-inset-top, 0px));
+  color: var(--gray);
+  background: var(--bg);
+  cursor: pointer;
+  transition: opacity 0.4s;
+}
+
+#boot.out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ok {
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .flick {
+    animation: none;
+  }
+}

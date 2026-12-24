@@ -1,0 +1,8 @@
+{
+  "name": "digital-garden",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tests/check.mjs"
+  }
+}

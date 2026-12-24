@@ -1,0 +1,71 @@
+/* Code blocks and syntax-highlight colours (.k-*, emitted by js/lib/highlight.js). */
+pre {
+  margin: 1em 0;
+  padding: 0.75rem 0.875rem;
+  overflow-x: auto;
+  font-size: 0.8438rem;
+  line-height: 1.55;
+  background: var(--bg1);
+  border-left: 3px solid var(--orange);
+}
+
+code {
+  font-family: inherit;
+  color: var(--aqua);
+}
+
+pre code {
+  color: var(--fg);
+}
+
+/* Language label in the corner of a block. */
+pre[data-lang]:not([data-lang=""]) {
+  position: relative;
+  padding-top: 1.375rem;
+}
+
+pre[data-lang]:not([data-lang=""])::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 3px;
+  right: 0.625rem;
+  font-size: 0.6875rem;
+  color: var(--gray);
+}
+
+.k-k {
+  color: var(--red);
+}
+
+.k-t {
+  color: var(--yellow);
+}
+
+.k-s {
+  color: var(--green);
+}
+
+.k-n {
+  color: var(--purple);
+}
+
+.k-c {
+  font-style: italic;
+  color: var(--gray);
+}
+
+.k-f {
+  color: var(--aqua);
+}
+
+.k-p {
+  color: var(--blue);
+}
+
+.k-v {
+  color: var(--orange);
+}
+
+.k-fl {
+  color: var(--blue);
+}

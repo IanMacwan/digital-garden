@@ -1,0 +1,271 @@
+/* Prompt lines, hero, chips, post rows, key/value lists, tree. */
+
+/* Shell prompt line that opens each section. */
+.ps {
+  font-weight: 700;
+  color: var(--green);
+}
+
+.ps i {
+  font-style: normal;
+  color: var(--blue);
+}
+
+.cmd {
+  color: var(--fg);
+}
+
+main > .ps {
+  margin: 1.125rem 0 0.25rem;
+}
+
+main > .ps:first-child {
+  margin-top: 0;
+}
+
+main > .back + .ps {
+  margin-top: 0.625rem;
+}
+
+.ps + h1 {
+  margin-top: 1rem;
+}
+
+.ps + h2 {
+  margin-top: 0.625rem;
+}
+
+.out {
+  margin: 0.625rem 0 0;
+}
+
+main > .out {
+  margin-top: 0.375rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 0.375rem;
+}
+
+/* Home hero: ASCII logo beside the intro. */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.125rem, 4vw, 2.75rem);
+  margin: 0.5rem 0 0.25rem;
+}
+
+.intro p {
+  margin: 0;
+}
+
+pre.logo {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  font-family: var(--font-blocks);
+  font-size: clamp(0.5rem, min(1.4vw, 1.9vh), 0.8125rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--yellow);
+  background: none;
+  border: 0;
+  text-shadow: 0 0 0.625rem color-mix(in srgb, var(--yellow) 35%, transparent);
+}
+
+
+/* Blog list. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.75rem 0;
+}
+
+.chip {
+  padding: 1px 0.5625rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--purple);
+  background: var(--bg1);
+  border: 1px solid var(--bg2);
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+input.q {
+  width: 100%;
+  padding: 0.4375rem 0.625rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg1);
+  border: 1px solid var(--bg2);
+  border-radius: 0.25rem;
+}
+
+.post {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--fg);
+  border-bottom: 1px dashed var(--bg2);
+  transition: padding 0.15s;
+}
+
+.post:hover {
+  padding-left: 0.625rem;
+  text-decoration: none;
+}
+
+.post:hover .pt {
+  color: var(--yellow);
+}
+
+.pt {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.meta {
+  font-size: 0.8125rem;
+  color: var(--gray);
+}
+
+.tag {
+  color: var(--purple);
+}
+
+.tag::before {
+  content: "#";
+}
+
+.stage {
+  font-size: 0.8125rem;
+}
+
+.s-seed {
+  color: var(--orange);
+}
+
+.s-bud {
+  color: var(--yellow);
+}
+
+.s-tree {
+  color: var(--green);
+}
+
+/* Key/value lists (about page). */
+.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.25rem;
+}
+
+.kv dt {
+  color: var(--yellow);
+}
+
+.kv dd {
+  margin: 0;
+}
+
+.kv dt a {
+  color: var(--yellow);
+}
+
+.kv dt a::after {
+  content: " \2197";
+  font-size: 0.85em;
+  color: var(--gray);
+}
+
+.kv dt a:hover {
+  text-decoration: underline;
+}
+
+/* Home: the site tree, each entry with a short description. */
+.tree {
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--gray);
+}
+
+.tree b {
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.tree a {
+  font-weight: 700;
+}
+
+/* Home: github, linkedin and email under the intro, underlined, one colour each. */
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.5ch;
+  margin-top: 0.5rem;
+}
+
+.ext-links a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.15s;
+}
+
+.ext-links a:nth-child(1) {
+  color: var(--purple);
+}
+
+.ext-links a:nth-child(2) {
+  color: var(--blue);
+}
+
+.ext-links a:nth-child(3) {
+  color: var(--orange);
+}
+
+.ext-links a:nth-child(4) {
+  color: var(--aqua);
+}
+
+.ext-links a:hover {
+  color: var(--red);
+}
+
+/* A tight two-line post row, for the latest posts on home. */
+.post.slim {
+  padding: 0.125rem 0;
+  border-bottom: 0;
+}
+
+/* Latest posts on home: each title has its own colour and turns red on hover. */
+.post.slim .pt {
+  transition: color 0.15s;
+}
+
+.post.slim:nth-child(1) .pt {
+  color: var(--yellow);
+}
+
+.post.slim:nth-child(2) .pt {
+  color: var(--blue);
+}
+
+.post.slim:nth-child(3) .pt {
+  color: var(--purple);
+}
+
+.post.slim:hover .pt {
+  color: var(--red);
+}
