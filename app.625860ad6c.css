@@ -780,16 +780,13 @@ pre[data-lang]:not([data-lang=""])::before {
 
 /* Small-screen overrides. Keep last. */
 @media (max-width: 45.5rem) {
-  body {
-    font-size: 0.875rem;
+  /* The 130% zoom in base.css is for desktop; phones use the normal size. */
+  html {
+    font-size: 100%;
   }
 
   h1 {
     font-size: 1.375rem;
-  }
-
-  #shell {
-    margin-top: 0.75rem;
   }
 
   .hero {
