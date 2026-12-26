@@ -144,10 +144,53 @@ const posts = [uartShell, bananatcp, cortexM3];
 
 return { posts };
 })();
+modules["js/lib/scramble.js"] = (() => {
+// Text that decodes left to right out of flickering glyphs. The glyph set and the look come from the
+// "scramble" piece at ascii.rest (mit, see NOTICE.md); this version decodes once and stays.
+const GLYPHS = '!<>-_\\/[]{}=+*^?#%&$@0123456789abcdefxyz';
+const TICK_MS = 50; // 20 frames a second
+const LEAD_MS = 300; // pure noise before the first character settles
+const STEP_MS = 18; // between neighbouring characters settling
+const JITTER_MS = 140; // so the front of the decode is ragged
+
+const isGap = (char) => char === ' ';
+
+// What the text looks like `elapsed` ms in: characters already settled show as themselves, the rest as
+// noise. Spaces never change, so lines wrap exactly as they will in the end.
+function scrambled(text, settleAt, elapsed, pick = Math.random) {
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    out += isGap(text[i]) || elapsed >= settleAt[i] ? text[i] : GLYPHS[Math.floor(pick() * GLYPHS.length)];
+  }
+  return out;
+}
+
+function settleTimes(length, pick = Math.random) {
+  return Array.from({ length }, (_, i) => LEAD_MS + i * STEP_MS + pick() * JITTER_MS);
+}
+
+// Decodes element's text in place. isCancelled lets a newer page render stop it.
+function scramble(element, isCancelled = () => false) {
+  const text = element.textContent;
+  const settleAt = settleTimes(text.length);
+  const end = Math.max(...settleAt);
+  const start = performance.now();
+
+  (function frame() {
+    if (isCancelled() || !element.isConnected) return;
+    const elapsed = performance.now() - start;
+    element.textContent = elapsed >= end ? text : scrambled(text, settleAt, elapsed);
+    if (elapsed < end) setTimeout(frame, TICK_MS);
+  })();
+}
+
+return { scrambled, settleTimes, scramble };
+})();
 modules["js/lib/anim.js"] = (() => {
 // Terminal-style motion: typed prompts, line-by-line reveal, and the first-visit boot screen.
 const { site } = modules["content/config.js"];
 const { posts } = modules["content/posts/index.js"];
+const { scramble } = modules["js/lib/scramble.js"];
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -185,6 +228,7 @@ function reveal(root) {
       child.style.visibility = '';
       child.classList.add('flick');
       if (command) typeInto(command, text, isCancelled);
+      for (const element of child.querySelectorAll('[data-scramble]')) scramble(element, isCancelled);
     }, delay);
     delay += command ? text.length * TYPE_DELAY_MS + 160 : 80;
   }
@@ -389,7 +433,7 @@ function renderHome() {
     promptLine('whoami') +
     `<h1 class="sr">${esc(site.name)}</h1>` +
     `<div class="hero"><pre class="logo" aria-hidden="true">${esc(logo)} <span class="cursor"></span></pre>` +
-    `<div class="intro"><p>${esc(site.intro)}</p><div class="ext-links">${links.join('')}</div></div></div>` +
+    `<div class="intro"><p class="sr">${esc(site.intro)}</p><p data-scramble aria-hidden="true">${esc(site.intro)}</p><div class="ext-links">${links.join('')}</div></div></div>` +
     promptLine('tree ~') +
     siteTree() +
     (posts.length
