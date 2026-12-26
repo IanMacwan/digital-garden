@@ -20,6 +20,7 @@ const { renderHome } = await load('js/pages/home.js');
 const { renderAbout } = await load('js/pages/about.js');
 const { renderBlog } = await load('js/pages/blog.js');
 const { renderPost } = await load('js/pages/post.js');
+const { scrambled, settleTimes } = await load('js/lib/scramble.js');
 
 const problems = [];
 const check = (condition, message) => {
@@ -75,6 +76,13 @@ for (const label of ['github', 'linkedin', 'email']) {
 }
 check(homeHtml.includes('data-route="about"'), 'home: tree should link to about');
 check(posts.length === 0 || homeHtml.includes('data-route="blog"'), 'home: tree should link to blogs');
+
+// the intro decodes into itself and keeps its spaces, so lines wrap the same before and after
+const settle = settleTimes(site.intro.length);
+check(scrambled(site.intro, settle, 0).length === site.intro.length, 'scramble: length changed');
+check(scrambled(site.intro, settle, 0).split(' ').map((w) => w.length).join() === site.intro.split(' ').map((w) => w.length).join(), 'scramble: words moved');
+check(scrambled(site.intro, settle, 1e9) === site.intro, 'scramble: did not settle into the intro');
+check(homeHtml.includes('data-scramble'), 'home: intro should carry data-scramble');
 
 // every page renders without errors or undefined values
 const renderers = {

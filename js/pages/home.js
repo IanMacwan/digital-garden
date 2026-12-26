@@ -34,7 +34,7 @@ export function renderHome() {
     promptLine('whoami') +
     `<h1 class="sr">${esc(site.name)}</h1>` +
     `<div class="hero"><pre class="logo" aria-hidden="true">${esc(logo)} <span class="cursor"></span></pre>` +
-    `<div class="intro"><p>${esc(site.intro)}</p><div class="ext-links">${links.join('')}</div></div></div>` +
+    `<div class="intro"><p class="sr">${esc(site.intro)}</p><p data-scramble aria-hidden="true">${esc(site.intro)}</p><div class="ext-links">${links.join('')}</div></div></div>` +
     promptLine('tree ~') +
     siteTree() +
     (posts.length

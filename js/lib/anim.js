@@ -1,6 +1,7 @@
 // Terminal-style motion: typed prompts, line-by-line reveal, and the first-visit boot screen.
 import { site } from '../../content/config.js';
 import { posts } from '../../content/posts/index.js';
+import { scramble } from './scramble.js';
 
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -38,6 +39,7 @@ export function reveal(root) {
       child.style.visibility = '';
       child.classList.add('flick');
       if (command) typeInto(command, text, isCancelled);
+      for (const element of child.querySelectorAll('[data-scramble]')) scramble(element, isCancelled);
     }, delay);
     delay += command ? text.length * TYPE_DELAY_MS + 160 : 80;
   }
